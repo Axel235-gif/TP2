@@ -1,0 +1,17 @@
+name: GitLeaks Scan
+
+# Déclenche le scan à chaque push ou pull request
+on:
+  push:
+  pull_request:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Récupère ton code
+      - uses: actions/checkout@v3
+
+      # Lance GitLeaks
+       uses: gitleaks/gitleaks-action@v2
